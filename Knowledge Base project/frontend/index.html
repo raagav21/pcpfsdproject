@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Knowledge Base - Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      width: 380px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+      animation: fadeUp 0.5s ease;
+    }
+    
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .logo { text-align: center; font-size: 40px; margin-bottom: 0.5rem; }
+    h2 { text-align: center; color: #333; margin-bottom: 1.5rem; font-size: 20px; }
+    .tabs {
+      display: flex;
+      background: #f0f0f0;
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 1.5rem;
+    }
+    .tab {
+      flex: 1; padding: 9px; text-align: center; cursor: pointer;
+      border-radius: 8px; font-size: 14px; color: #888;
+      transition: all 0.25s;
+    }
+    .tab.active {
+      background: white; color: #667eea;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    input, select {
+      width: 100%; padding: 12px 14px;
+      margin: 5px 0 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px; font-size: 14px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #667eea; }
+    .btn {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: bold; cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+    }
+    .btn:active { transform: translateY(0); }
+    .msg { font-size: 13px; margin-top: 10px; text-align: center; }
+    /* Toast popup */
+    .toast {
+      position: fixed; top: 24px; right: 24px;
+      padding: 14px 22px; border-radius: 12px;
+      font-size: 14px; font-weight: 500; color: white;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      z-index: 9999;
+      animation: slideIn 0.35s ease forwards;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .toast.success { background: #22c55e; }
+    .toast.error   { background: #ef4444; }
+    .toast.hide    { animation: slideOut 0.35s ease forwards; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(80px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideOut {
+      from { opacity: 1; transform: translateX(0); }
+      to   { opacity: 0; transform: translateX(80px); }
+    }
+    label { font-size: 13px; color: #555; font-weight: 500; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">📚</div>
+  <h2>Knowledge Base</h2>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('login')">Login</div>
+    <div class="tab" onclick="showTab('register')">Register</div>
+  </div>
+
+  <!-- Login -->
+  <div id="loginForm">
+    <label>Username</label>
+    <input type="text" id="loginUser" placeholder="Enter your username">
+    <label>Password</label>
+    <input type="password" id="loginPass" placeholder="Enter your password">
+    <button class="btn" onclick="login()">Login</button>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <!-- Register -->
+  <div id="registerForm" style="display:none">
+    <label>Username</label>
+    <input type="text" id="regUser" placeholder="Choose a username">
+    <label>Password</label>
+    <input type="password" id="regPass" placeholder="Choose a password">
+    <label>Role</label>
+    <select id="regRole">
+      <option value="contributor">Contributor</option>
+      <option value="admin">Admin</option>
+    </select>
+    <button class="btn" onclick="register()">Create Account</button>
+    <div class="msg" id="regMsg"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

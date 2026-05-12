@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Published Articles</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6fb; }
+    .navbar {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white; padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+    }
+    .navbar-brand { font-size: 18px; font-weight: bold; }
+    .back-btn {
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      color: white; padding: 7px 16px; border-radius: 8px;
+      cursor: pointer; font-size: 13px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.3); }
+    .container { max-width: 820px; margin: 2rem auto; padding: 0 1rem; }
+    .article {
+      background: white; padding: 1.8rem; border-radius: 16px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      animation: fadeUp 0.4s ease;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .article:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.12); transform: translateY(-2px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .article h2 { color: #333; font-size: 18px; margin-bottom: 8px; }
+    .meta {
+      font-size: 12px; color: #999; margin-bottom: 14px;
+      display: flex; gap: 16px; align-items: center;
+    }
+    .meta span { display: flex; align-items: center; gap: 4px; }
+    .approved-badge {
+      background: #d1fae5; color: #065f46;
+      padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: bold;
+    }
+    .content { color: #444; line-height: 1.7; font-size: 15px; }
+    .empty {
+      text-align: center; padding: 4rem; color: #aaa;
+    }
+    .empty-icon { font-size: 48px; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-brand">📚 Published Knowledge Base</div>
+  <a href="index.html" class="back-btn">Login / Register</a>
+</nav>
+
+<div class="container">
+  <div id="articles">
+    <div class="empty"><div class="empty-icon">⏳</div><p>Loading articles...</p></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
